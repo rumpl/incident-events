@@ -1,0 +1,38 @@
+version: "3"
+
+tasks:
+  fmt:
+    desc: Format Go code
+    cmds:
+      - golangci-lint fmt ./...
+
+  fmt:check:
+    desc: Verify Go formatting
+    cmds:
+      - test -z "$(gofmt -l .)"
+
+  lint:
+    desc: Run Go linters (golangci-lint, rubocop-go, go vet)
+    cmds:
+      - golangci-lint run ./...
+      - go tool rubocop-go .
+      - go vet ./...
+
+  test:
+    desc: Run all Go tests with race detector
+    cmds:
+      - go test -race ./...
+
+  build:
+    desc: Build the incident-events binary
+    cmds:
+      - mkdir -p bin
+      - go build -o bin/incident-events .
+
+  check:
+    desc: Run formatting checks, linters, tests, and build
+    cmds:
+      - task: fmt:check
+      - task: lint
+      - task: test
+      - task: build

@@ -1,0 +1,14 @@
+# The layers of incident-events. `task lint` enforces this file.
+module: github.com/rumpl/incident-events
+layers:
+  - name: CLI
+    purpose: Reads flags and environment, builds a watcher and serves MCP. It holds no logic of its own.
+    patterns: ["."]
+    allows: [MCP server, Core]
+  - name: MCP server
+    purpose: Exposes the watcher as MCP events and tools. It does not talk to incident.io itself.
+    patterns: [mcpserver]
+    allows: [Core]
+  - name: Core
+    purpose: Config, event types, filters, the change detector, state, polling, webhooks and the incident.io client. It does not know MCP.
+    patterns: [incidentio]

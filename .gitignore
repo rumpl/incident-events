@@ -1,0 +1,4 @@
+/incident-events
+/bin/
+*.test
+.DS_Store
